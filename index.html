@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK Additive Manufacturing Directory</title>
+  <meta name="description" content="Search UK additive manufacturing companies by name, process and whether they sell machines or make parts.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23479dcf' d='M10 3h12v4H10z'/%3E%3Cpath fill='%233d8b80' d='M7 9h18v4H7z'/%3E%3Cpath fill='%23de7935' d='M9 15h14v4H9z'/%3E%3Cpath fill='%23aa2549' d='M5 21h22v4H5z'/%3E%3Cpath fill='%2399bf56' d='M2 27h28v4H2z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#directory">Skip to the directory</a>
+
+  <header>
+    <div class="top-band">
+      <nav class="wrap top-links" aria-label="Main">
+        <a class="top-link top-link-navy" href="#directory">Directory</a>
+        <a class="top-link top-link-green" href="#processes">Process guide</a>
+      </nav>
+    </div>
+    <div class="wrap title-bar">
+      <a class="site-title" href="./">UK Additive Manufacturing Directory</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <h1>Find an additive manufacturing supplier</h1>
+          <p>Search by company name, narrow by process, and see who sells machines and who makes parts.</p>
+        </div>
+        <!-- A part being built up in layers -->
+        <svg class="layers" viewBox="0 0 360 185" aria-hidden="true" focusable="false">
+          <rect x="130" y="0"   width="100" height="14" fill="#479dcf"/>
+          <rect x="112" y="19"  width="136" height="14" fill="#3d8b80"/>
+          <rect x="112" y="38"  width="136" height="14" fill="#de7935"/>
+          <rect x="130" y="57"  width="100" height="14" fill="#aa2549"/>
+          <rect x="146" y="76"  width="68"  height="14" fill="#99bf56"/>
+          <rect x="146" y="95"  width="68"  height="14" fill="#479dcf"/>
+          <rect x="124" y="114" width="112" height="14" fill="#3d8b80"/>
+          <rect x="84"  y="133" width="192" height="14" fill="#de7935"/>
+          <rect x="60"  y="152" width="240" height="14" fill="#aa2549"/>
+          <rect x="0"   y="171" width="360" height="14" fill="#1f337a"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="directory" class="directory" aria-label="Company directory">
+      <div class="wrap">
+        <form id="filters" class="filters" role="search" aria-label="Filter companies">
+          <div class="field field-search">
+            <label for="search">Company</label>
+            <input id="search" type="search" placeholder="Search by company name" autocomplete="off">
+          </div>
+          <div class="field field-trade">
+            <label for="trade">Sells machines or makes parts</label>
+            <select id="trade">
+              <option value="">All</option>
+              <option value="sells">Sells</option>
+              <option value="makes">Makes</option>
+              <option value="both">Both</option>
+              <option value="neither">Neither</option>
+            </select>
+          </div>
+          <fieldset class="processes">
+            <legend>Process <span>(shows companies with any you tick)</span></legend>
+            <div id="process-options" class="process-options"></div>
+          </fieldset>
+          <button class="button reset" type="reset">Reset</button>
+        </form>
+
+        <h2 id="count" class="count" tabindex="-1" aria-live="polite">Loading companies…</h2>
+        <div id="message" class="message" hidden></div>
+        <ul id="cards" class="cards"></ul>
+        <nav id="pagination" class="pagination" aria-label="Pages" hidden></nav>
+        <noscript><p class="message">This directory needs JavaScript to load the company list.</p></noscript>
+      </div>
+    </section>
+
+    <section id="processes" class="guide">
+      <div class="wrap">
+        <h2>What the process codes mean</h2>
+        <dl id="process-guide"></dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p class="footer-title">UK Additive Manufacturing Directory</p>
+      <ul>
+        <li><a href="#directory">Directory</a></li>
+        <li><a href="#processes">Process guide</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"
+          integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"
+          crossorigin="anonymous" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
